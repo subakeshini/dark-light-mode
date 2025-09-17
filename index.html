@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Light & Dark Theme Page</title>
+<style>
+  :root {
+    --background: white;
+    --text-color: black;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    padding: 40px;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  
+  body.dark {
+    --background: #121212;
+    --text-color: #e0e0e0;
+  }
+
+  button {
+    padding: 10px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Welcome!</h1>
+  <p>This page supports light and dark themes.</p>
+
+  <button id="themeToggle">Switch to Dark Theme</button>
+  <script>
+    const button = document.getElementById('themeToggle');
+    const body = document.body;
+
+    button.addEventListener('click', () => {
+      body.classList.toggle('dark');
+
+      if(body.classList.contains('dark')) {
+        button.textContent = 'Switch to Light Theme';
+      } else {
+        button.textContent = 'Switch to Dark Theme';
+      }
+    });
+  </script> 
+
+</body>
+</html>
